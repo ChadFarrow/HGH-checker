@@ -43,8 +43,12 @@ and the issue list). Test the phone layout with CDP device emulation (see `globa
 - Vercel project `hgh-checker` (team `chadfs-projects`), production at
   https://hgh-checker.vercel.app from `master`. No build step: `public/` is static, `api/*.js`
   are functions (`vercel.json` sets `maxDuration`).
-- Preview URLs are behind Vercel login (SSO). Agents read them with the Vercel connector
-  (`web_fetch_vercel_url`, or `get_access_to_vercel_url` for a browser).
+- **Vercel builds only `master`** (`vercel.json` `git.deploymentEnabled`; Chad, 2026-12-13:
+  Vercel only hosts, tests run here). A PR gets no preview; `.github/workflows/test.yml` runs
+  `npm test` on each PR. A test with real song lookups runs `npm run dev` on the Mac mini with the
+  pair from the Keychain (`vibe-kit/secrets-map.md`, `podcast-index-key` and `-secret`; never print
+  it). One branch's preview: add `"<branch>": true` on that branch only (it is behind Vercel login;
+  read it with the Vercel connector). Undo: delete the `git` block.
 - The Podcast Index pair lives only in Vercel env vars (Production + Preview). A change to
   them needs a redeploy.
 
